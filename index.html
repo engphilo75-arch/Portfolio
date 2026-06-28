@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Philopater Shenouda — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #FAFAFA;
+    --ink: #1A1A1A;
+    --muted: #6B6B6B;
+    --card: #F0F0F0;
+    --accent: #3B6FE8;
+    --accent-light: #EBF0FD;
+    --border: #E2E2E2;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(250,250,250,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 48px 80px;
+    max-width: 960px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+    letter-spacing: 0.3px;
+    width: fit-content;
+  }
+
+  .hero-name {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(44px, 7vw, 84px);
+    font-weight: 800;
+    letter-spacing: -3px;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+
+  .hero-name .accent-dot { color: var(--accent); }
+
+  .hero-underline {
+    width: 56px;
+    height: 3px;
+    background: var(--accent);
+    margin: 24px 0 32px;
+    border-radius: 2px;
+  }
+
+  .hero-bio {
+    font-size: 19px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 580px;
+    line-height: 1.75;
+    margin-bottom: 48px;
+  }
+
+  .hero-bio strong { color: var(--ink); font-weight: 500; }
+
+  .hero-cta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--ink);
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: inline-block;
+    border: 1.5px solid var(--border);
+    color: var(--ink);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.15s, color 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+  /* SECTION */
+  section {
+    padding: 88px 48px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(26px, 3.5vw, 38px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: var(--ink);
+    margin-bottom: 44px;
+  }
+
+  /* SKILLS */
+  .skills-group { margin-bottom: 36px; }
+
+  .skills-group-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .skill-chip {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .skill-chip:hover {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .project-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 8px 28px rgba(59,111,232,0.1);
+    transform: translateY(-3px);
+  }
+
+  .project-card.featured {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .project-card.featured .project-info { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+
+  .project-emoji { font-size: 34px; line-height: 1; flex-shrink: 0; }
+
+  .project-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 3px 10px;
+    border-radius: 100px;
+    width: fit-content;
+  }
+
+  .project-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    color: var(--ink);
+  }
+
+  .project-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .stack-badge {
+    font-size: 12px;
+    font-weight: 500;
+    background: var(--card);
+    color: var(--ink);
+    padding: 3px 10px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+  }
+
+  .project-arrow {
+    font-size: 18px;
+    color: var(--muted);
+    align-self: flex-start;
+    transition: color 0.2s, transform 0.2s;
+    flex-shrink: 0;
+  }
+
+  .project-card:hover .project-arrow { color: var(--accent); transform: translate(3px, -3px); }
+
+  /* CERTS */
+  .certs-list { display: flex; flex-direction: column; gap: 14px; }
+
+  .cert-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    transition: border-color 0.2s;
+  }
+
+  .cert-item:hover { border-color: var(--accent); }
+
+  .cert-icon { font-size: 26px; flex-shrink: 0; }
+
+  .cert-body { flex: 1; }
+
+  .cert-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .cert-meta { font-size: 13px; color: var(--muted); }
+
+  .cert-year {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 4px 12px;
+    border-radius: 100px;
+    flex-shrink: 0;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 48px;
+  }
+
+  /* CONTACT */
+  .contact-box {
+    background: var(--ink);
+    border-radius: 20px;
+    padding: 64px;
+    text-align: center;
+    color: #fff;
+  }
+
+  .contact-box h2 {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    margin-bottom: 14px;
+  }
+
+  .contact-box p {
+    color: rgba(255,255,255,0.55);
+    font-size: 17px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: #fff;
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .contact-link:hover { background: var(--accent); border-color: var(--accent); }
+
+  footer {
+    text-align: center;
+    padding: 28px 48px;
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 96px 20px 56px; }
+    section { padding: 60px 20px; }
+    .divider { margin: 0 20px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { flex-direction: column; }
+    .contact-box { padding: 36px 20px; }
+    footer { padding: 24px 20px; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero > * { animation: fadeUp 0.55s ease both; }
+  .hero > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero > *:nth-child(2) { animation-delay: 0.14s; }
+  .hero > *:nth-child(3) { animation-delay: 0.22s; }
+  .hero > *:nth-child(4) { animation-delay: 0.3s; }
+  .hero > *:nth-child(5) { animation-delay: 0.38s; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">PS.</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certs">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <span class="hero-tag">Communication Engineering · Cairo, Egypt</span>
+  <h1 class="hero-name">Philopater<br>Shenouda<span class="accent-dot">.</span></h1>
+  <div class="hero-underline"></div>
+  <p class="hero-bio">
+    Engineering student specializing in <strong>networking & embedded systems</strong>,
+    with hands-on experience in <strong>Arduino, CCNA, CAD design</strong>, and
+    <strong>AI automation</strong>. I build things that work — from circuits to full-stack web apps.
+  </p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn-primary">View Projects</a>
+    <a href="#contact" class="btn-ghost">Get in Touch</a>
+  </div>
+</div>
+
+<hr class="divider" />
+
+<section id="skills">
+  <p class="section-label">What I work with</p>
+  <h2 class="section-title">Skills & Tools</h2>
+
+  <div class="skills-group">
+    <p class="skills-group-label">Networking</p>
+    <div class="skills-grid">
+      <div class="skill-chip">🌐 CCNA (Cisco)</div>
+      <div class="skill-chip">🔀 Routing & Switching</div>
+      <div class="skill-chip">📡 IP Addressing</div>
+      <div class="skill-chip">🔗 Network Fundamentals</div>
+    </div>
+  </div>
+
+  <div class="skills-group">
+    <p class="skills-group-label">Embedded Systems</p>
+    <div class="skills-grid">
+      <div class="skill-chip">🤖 Arduino</div>
+      <div class="skill-chip">⚙️ Microcontroller Interfacing</div>
+      <div class="skill-chip">🔌 Sensor Integration</div>
+      <div class="skill-chip">💡 Digital Logic Design</div>
+    </div>
+  </div>
+
+  <div class="skills-group">
+    <p class="skills-group-label">CAD & Design</p>
+    <div class="skills-grid">
+      <div class="skill-chip">🧱 SolidWorks</div>
+      <div class="skill-chip">📐 AutoCAD</div>
+      <div class="skill-chip">🖊️ Technical Drawing</div>
+    </div>
+  </div>
+
+  <div class="skills-group">
+    <p class="skills-group-label">Programming & Automation</p>
+    <div class="skills-grid">
+      <div class="skill-chip">🐍 Python</div>
+      <div class="skill-chip">⚛️ React</div>
+      <div class="skill-chip">🟢 Node.js</div>
+      <div class="skill-chip">🔄 n8n / Make.com</div>
+      <div class="skill-chip">🤖 AI Automation</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<section id="projects">
+  <p class="section-label">What I've built</p>
+  <h2 class="section-title">Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card featured">
+      <div class="project-emoji">🌿</div>
+      <div class="project-info">
+        <span class="project-tag">Freelance · E-commerce</span>
+        <div class="project-title">خلطة ستي — Khaltit Siti</div>
+        <p class="project-desc">
+          Full-stack e-commerce platform for a natural hair and skincare brand targeting the Egyptian market.
+          Custom storefront, product management, and Paymob payment integration.
+        </p>
+        <div class="project-stack">
+          <span class="stack-badge">React</span>
+          <span class="stack-badge">Node.js</span>
+          <span class="stack-badge">Express</span>
+          <span class="stack-badge">PostgreSQL</span>
+          <span class="stack-badge">Tailwind</span>
+          <span class="stack-badge">Paymob</span>
+        </div>
+      </div>
+      <span class="project-arrow">↗</span>
+    </div>
+
+    <div class="project-card">
+      <div class="project-emoji">🧮</div>
+      <span class="project-tag">Embedded Systems</span>
+      <div class="project-title">Arduino-Based Calculator</div>
+      <p class="project-desc">
+        Functional calculator using Arduino with keypad input and display output.
+        Applied embedded C logic, component wiring, and full arithmetic operations.
+      </p>
+      <div class="project-stack">
+        <span class="stack-badge">Arduino</span>
+        <span class="stack-badge">Embedded C</span>
+        <span class="stack-badge">Hardware</span>
+      </div>
+      <span class="project-arrow">↗</span>
+    </div>
+
+    <div class="project-card">
+      <div class="project-emoji">⚡</div>
+      <span class="project-tag">Digital Logic</span>
+      <div class="project-title">Logic Circuit Design</div>
+      <p class="project-desc">
+        Implemented NAND gates, SR flip-flops, and JK flip-flops on a breadboard.
+        Verified sequential and combinational circuit behavior through testing.
+      </p>
+      <div class="project-stack">
+        <span class="stack-badge">NAND Gates</span>
+        <span class="stack-badge">Flip-Flops</span>
+        <span class="stack-badge">Breadboard</span>
+      </div>
+      <span class="project-arrow">↗</span>
+    </div>
+
+    <div class="project-card">
+      <div class="project-emoji">🧱</div>
+      <span class="project-tag">CAD · 3D Design</span>
+      <div class="project-title">3D Engineering Model</div>
+      <p class="project-desc">
+        Designed a 3D mechanical model using SolidWorks and AutoCAD,
+        applying spatial visualization and engineering design principles.
+      </p>
+      <div class="project-stack">
+        <span class="stack-badge">SolidWorks</span>
+        <span class="stack-badge">AutoCAD</span>
+        <span class="stack-badge">3D Modeling</span>
+      </div>
+      <span class="project-arrow">↗</span>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<section id="certs">
+  <p class="section-label">Credentials</p>
+  <h2 class="section-title">Certifications</h2>
+  <div class="certs-list">
+    <div class="cert-item">
+      <div class="cert-icon">🏅</div>
+      <div class="cert-body">
+        <div class="cert-name">CCNA 1 — Introduction to Networks</div>
+        <div class="cert-meta">Cisco Networking Academy</div>
+      </div>
+      <span class="cert-year">Jan 2026</span>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🐍</div>
+      <div class="cert-body">
+        <div class="cert-name">Python Programming</div>
+        <div class="cert-meta">University Coursework + Self-Study</div>
+      </div>
+      <span class="cert-year">2026</span>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">⚡</div>
+      <div class="cert-body">
+        <div class="cert-name">AI Automation with n8n</div>
+        <div class="cert-meta">Self-directed / Online</div>
+      </div>
+      <span class="cert-year">2026</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<section id="contact">
+  <div class="contact-box">
+    <h2>Let's work together.</h2>
+    <p>Open to internships, part-time roles, and freelance projects.</p>
+    <div class="contact-links">
+      <a href="mailto:engphilo75@gmail.com" class="contact-link">✉️ engphilo75@gmail.com</a>
+      <a href="tel:+201227047005" class="contact-link">📞 +20 122 704 7005</a>
+      <a href="https://linkedin.com/in/philopater-shenouda-gaber-bbba43402" target="_blank" class="contact-link">💼 LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Philopater Shenouda &nbsp;·&nbsp; Cairo, Egypt &nbsp;·&nbsp; 2026
+</footer>
+
+</body>
+</html>
